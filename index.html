@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>NepalTimes</title>
+<style>body{font-family:sans-serif;background:#f7f7f7;margin:0;padding:0;}header{background:#1e3a8a;color:white;padding:15px;text-align:center;}.news-block{background:white;margin:10px;padding:10px;border-radius:5px;}.news-block img{width:100%;height:200px;object-fit:cover;}</style>
+</head>
+<body>
+<header><h1>NepalTimes</h1></header>
+<div id='news'></div>
+<script>
+let myApiUrl='https://YOUR_RENDER_BACKEND_URL/api/news';
+let allArticles=[];
+async function loadGoogleNews(){try{const res=await fetch(myApiUrl); allArticles=await res.json(); const newsDiv=document.getElementById('news'); newsDiv.innerHTML=''; allArticles.forEach(a=>{newsDiv.innerHTML+=<div class='news-block'><img src=''><h3></h3><p></p><a href='' target='_blank'>Read more</a></div>;});}catch(err){console.error(err);}}
+loadGoogleNews();
+</script>
+</body>
+</html>

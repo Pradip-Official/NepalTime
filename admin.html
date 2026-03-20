@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><title>Admin NepalTimes</title></head>
+<body>
+<h2>Login</h2>
+<input id='username' placeholder='Username'><br><br>
+<input id='password' type='password' placeholder='Password'><br><br>
+<button onclick='login()'>Login</button>
+<div id='newsForm' style='display:none;'>
+<h2>Post News</h2>
+<input id='title' placeholder='Title'><br><br>
+<input id='image' placeholder='Image URL'><br><br>
+<textarea id='description' placeholder='Description'></textarea><br><br>
+<input id='link' placeholder='News Link'><br><br>
+<button onclick='postNews()'>Post News</button>
+</div>
+<script>
+let token=''; const API_URL='https://YOUR_RENDER_BACKEND_URL/api/news';
+async function login(){const res=await fetch('https://YOUR_RENDER_BACKEND_URL/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});const data=await res.json(); if(data.token){token=data.token;document.getElementById('newsForm').style.display='block'; alert('Logged in!');}else alert(data.error);}
+async function postNews(){await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({title:document.getElementById('title').value,image:document.getElementById('image').value,description:document.getElementById('description').value,link:document.getElementById('link').value})}); alert('News Posted!');}
+</script>
+</body></html>
